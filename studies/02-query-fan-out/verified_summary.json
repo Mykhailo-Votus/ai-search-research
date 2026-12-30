@@ -1,0 +1,121 @@
+{
+  "source": "cloro-dev/web-search-api-benchmark (runs/agent-2026-11/results)",
+  "license": "MIT",
+  "providers": 12,
+  "unique_tasks": 2024,
+  "total_runs": 24288,
+  "total_queries": 112198,
+  "perplexity_vs_serpapi": {
+    "tasks_with_q1_both": 1724,
+    "same_step1": 554,
+    "same_step1_pct": 32.1,
+    "both_step2_after_same_step1": 495,
+    "same_step2": 87,
+    "same_step2_pct": 17.6,
+    "diff_step2": 408,
+    "diff_step2_pct": 82.4,
+    "jaccard_lt_half": 237,
+    "jaccard_lt_half_pct": 47.9,
+    "zero_overlap_step2": 42,
+    "zero_overlap_step2_pct": 8.5
+  },
+  "zero_overlap_examples": [
+    {
+      "task_id": "ds127",
+      "dataset": "unknown",
+      "question": "According to the Council on Tall Buildings and Urban Habitat information on the tallest buildings in the world in 1990, from number 44 to 46 on the list, which respective city has the oldest current mayor as of the 2nd of January 2024?",
+      "step1_same": "CTBUH tallest buildings in the world 1990 list",
+      "perplexity_step2": "Jim Kenney Philadelphia mayor born",
+      "serpapi_step2": "Council on Tall Buildings and Urban Habitat 1990 ranking tallest buildings 44 45 46",
+      "perplexity_all": [
+        "CTBUH tallest buildings in the world 1990 list",
+        "Jim Kenney Philadelphia mayor born",
+        "Eric Adams New York City mayor born date of birth",
+        "Jacob Frey Minneapolis mayor born"
+      ],
+      "serpapi_all": [
+        "CTBUH tallest buildings in the world 1990 list",
+        "Council on Tall Buildings and Urban Habitat 1990 ranking tallest buildings 44 45 46",
+        "1990 Tallest Buildings Ranking by Council on Tall Buildings and Urban Habitat",
+        "ctbuh.org 1990 tallest buildings in the world list rank city height"
+      ]
+    },
+    {
+      "task_id": "ds138",
+      "dataset": "unknown",
+      "question": "Which of the 1994 inductees to the Memphis Wrestling Hall of Fame lived the longest?",
+      "step1_same": "Memphis Wrestling Hall of Fame 1994 inductees",
+      "perplexity_step2": "Sputnik Monroe wrestler born died date",
+      "serpapi_step2": "Memphis Wrestling Hall of Fame class of 1994 inducted",
+      "perplexity_all": [
+        "Memphis Wrestling Hall of Fame 1994 inductees",
+        "Sputnik Monroe wrestler born died date",
+        "Tojo Yamamoto wrestler died date of death born",
+        "Tommy Gilbert Memphis wrestler referee promoter died"
+      ],
+      "serpapi_all": [
+        "Memphis Wrestling Hall of Fame 1994 inductees",
+        "Memphis Wrestling Hall of Fame class of 1994 inducted",
+        "Memphis Wrestling Hall of Fame Wikipedia class of 1994 Tojo Yamamoto Sputnik Monroe Lance Russell Christine Jarrett",
+        "Sputnik Monroe wrestler born died"
+      ]
+    },
+    {
+      "task_id": "ds173",
+      "dataset": "unknown",
+      "question": "Provide a list of major urban areas listed in the CIA World Factbook entry for the country that contains the university that is affiliated with all of the authors of the first article of the May-June 2022 issue of Medical Laboratory Journal.",
+      "step1_same": "Medical Laboratory Journal May-June 2022 issue first article",
+      "perplexity_step2": "Evaluation of Soft Tissue Tumors by Fine Needle Aspiration Cytology Correlation Histopathology Pandit Siddegowda Shoba affiliation",
+      "serpapi_step2": "Medical Laboratory Journal 2022 volume 16 issue 3 May-June article authors",
+      "perplexity_all": [
+        "Medical Laboratory Journal May-June 2022 issue first article",
+        "Evaluation of Soft Tissue Tumors by Fine Needle Aspiration Cytology Correlation Histopathology Pandit Siddegowda Shoba affiliation",
+        "CIA World Factbook India major urban areas population"
+      ],
+      "serpapi_all": [
+        "Medical Laboratory Journal May-June 2022 issue first article",
+        "Medical Laboratory Journal 2022 volume 16 issue 3 May-June article authors",
+        "Medical Laboratory Journal Volume 16 Issue 3 (May-Jun 2022) P. 1 article",
+        "Volume 16, Issue 3 (May-Jun 2022) Medical Laboratory Journal goums browse"
+      ]
+    },
+    {
+      "task_id": "ds200",
+      "dataset": "unknown",
+      "question": "As of 2023, out of the US states where lane filtering (not shoulder surfing) is explicitly legal for motorcyclists (according to worldpopulationreview.com), which state (excluding California) saw the highest percentage increase in motorcycles involved in fatal crashes (excluding single-vehicle crashes, according to FARS data), when comparing the year its lane filtering law took effect to the year after? For example, if a lane filtering law took effect in a US state on June 1, 2021, compare the FARS data from 2021 to 2022.",
+      "step1_same": "worldpopulationreview lane filtering legal states motorcycles",
+      "perplexity_step2": "FARS motorcycles involved in fatal crashes Utah 2019 2020 not single-vehicle",
+      "serpapi_step2": "Lane Splitting Legal States 2026 worldpopulationreview",
+      "perplexity_all": [
+        "worldpopulationreview lane filtering legal states motorcycles",
+        "FARS motorcycles involved in fatal crashes Utah 2019 2020 not single-vehicle",
+        "NHTSA FARS motorcycle fatal crashes by state 2021 2022 multiple-vehicle",
+        "FARS Encyclopedia motorcycles involved in fatal crashes by state Montana 2022 multiple-vehicle crashes"
+      ],
+      "serpapi_all": [
+        "worldpopulationreview lane filtering legal states motorcycles",
+        "Lane Splitting Legal States 2026 worldpopulationreview",
+        "worldpopulationreview lane splitting legal states Utah Montana Arizona lane filtering explicitly legal list",
+        "worldpopulationreview lane splitting legal states Montana lane filtering legal explicitly"
+      ]
+    },
+    {
+      "task_id": "ds220",
+      "dataset": "unknown",
+      "question": "I'm researching the impact of the global financial crisis on different economies in the years after the crisis. According to World Bank, out of the 5 countries (excluding Turks and Caicos Islands and Northern Mariana Islands) with the lowest growth rate of GDP in 2009 which had the highest mean inflation (consumer prices) over the three following years (2010, 2011 and 2012)?",
+      "step1_same": "World Bank GDP growth annual % 2009 lowest countries list",
+      "perplexity_step2": "World Bank inflation consumer prices annual % FP.CPI.TOTL.ZG Latvia Lithuania Estonia Ukraine Botswana 2010 2011 2012",
+      "serpapi_step2": "WITS country profile GDP growth 2009 Turks and Caicos Northern Mariana Islands",
+      "perplexity_all": [
+        "World Bank GDP growth annual % 2009 lowest countries list",
+        "World Bank inflation consumer prices annual % FP.CPI.TOTL.ZG Latvia Lithuania Estonia Ukraine Botswana 2010 2011 2012"
+      ],
+      "serpapi_all": [
+        "World Bank GDP growth annual % 2009 lowest countries list",
+        "WITS country profile GDP growth 2009 Turks and Caicos Northern Mariana Islands",
+        "GDP growth 2009 lowest negative growth rates countries ranking worst 2009 recession",
+        "bizstats real GDP growth rate ranking 2009 lowest countries"
+      ]
+    }
+  ]
+}
