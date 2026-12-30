@@ -1,0 +1,248 @@
+{
+  "dataset": "esizemore/ai-visibility-ladder-study",
+  "doi": "10.5281/zenodo.25029614",
+  "license": "ODC-By 1.0",
+  "capture_dates": [
+    "2026-12-04",
+    "2026-12-06",
+    "2026-12-07"
+  ],
+  "industries_count": 25,
+  "prompts_count": 500,
+  "judged_answers": 8977,
+  "answers_with_clean_brand_link": 3390,
+  "answers_linked_brand_passed_over_for_another": 706,
+  "answers_linked_brand_passed_over_pct": 20.8,
+  "answers_no_linked_brand_recommended": 1431,
+  "answers_no_linked_brand_recommended_pct": 42.2,
+  "clean_brand_link_cells": 8725,
+  "clean_brand_links_not_recommended": 3454,
+  "clean_brand_links_not_recommended_pct": 39.6,
+  "ghost_citations": 2513,
+  "ghost_citations_pct": 28.8,
+  "linked_with_negative_sentiment": 18,
+  "total_recommendations": 26959,
+  "recommendations_without_link": 21688,
+  "recommendations_without_link_pct": 80.4,
+  "by_engine": {
+    "ChatGPT": {
+      "answers_with_brand_link": 821,
+      "passed_over_answers": 86,
+      "passed_over_pct": 10.5,
+      "clean_links": 3529,
+      "clean_links_not_recommended": 349,
+      "clean_links_not_recommended_pct": 9.9,
+      "recommendations_total": 4544,
+      "recommendations_without_link": 1364,
+      "recommendations_without_link_pct": 30.0
+    },
+    "Claude": {
+      "answers_with_brand_link": 156,
+      "passed_over_answers": 61,
+      "passed_over_pct": 39.1,
+      "clean_links": 190,
+      "clean_links_not_recommended": 107,
+      "clean_links_not_recommended_pct": 56.3,
+      "recommendations_total": 5410,
+      "recommendations_without_link": 5327,
+      "recommendations_without_link_pct": 98.5
+    },
+    "Gemini": {
+      "answers_with_brand_link": 294,
+      "passed_over_answers": 62,
+      "passed_over_pct": 21.1,
+      "clean_links": 420,
+      "clean_links_not_recommended": 276,
+      "clean_links_not_recommended_pct": 65.7,
+      "recommendations_total": 4515,
+      "recommendations_without_link": 4371,
+      "recommendations_without_link_pct": 96.8
+    },
+    "Google AI Mode": {
+      "answers_with_brand_link": 542,
+      "passed_over_answers": 104,
+      "passed_over_pct": 19.2,
+      "clean_links": 1246,
+      "clean_links_not_recommended": 486,
+      "clean_links_not_recommended_pct": 39.0,
+      "recommendations_total": 3694,
+      "recommendations_without_link": 2934,
+      "recommendations_without_link_pct": 79.4
+    },
+    "Google AI Overviews": {
+      "answers_with_brand_link": 816,
+      "passed_over_answers": 206,
+      "passed_over_pct": 25.2,
+      "clean_links": 1588,
+      "clean_links_not_recommended": 809,
+      "clean_links_not_recommended_pct": 50.9,
+      "recommendations_total": 4113,
+      "recommendations_without_link": 3334,
+      "recommendations_without_link_pct": 81.1
+    },
+    "Perplexity": {
+      "answers_with_brand_link": 761,
+      "passed_over_answers": 187,
+      "passed_over_pct": 24.6,
+      "clean_links": 1752,
+      "clean_links_not_recommended": 1427,
+      "clean_links_not_recommended_pct": 81.4,
+      "recommendations_total": 4683,
+      "recommendations_without_link": 4358,
+      "recommendations_without_link_pct": 93.1
+    }
+  },
+  "by_industry_kind": {
+    "B2B software": {
+      "answers_with_brand_link": 1291,
+      "passed_over_answers": 249,
+      "passed_over_pct": 19.3,
+      "clean_links": 3504,
+      "clean_links_not_recommended": 1084,
+      "clean_links_not_recommended_pct": 30.9,
+      "recommendations_total": 9228,
+      "recommendations_without_link": 6808,
+      "recommendations_without_link_pct": 73.8
+    },
+    "Consumer products": {
+      "answers_with_brand_link": 546,
+      "passed_over_answers": 139,
+      "passed_over_pct": 25.5,
+      "clean_links": 1041,
+      "clean_links_not_recommended": 710,
+      "clean_links_not_recommended_pct": 68.2,
+      "recommendations_total": 4866,
+      "recommendations_without_link": 4535,
+      "recommendations_without_link_pct": 93.2
+    },
+    "Consumer services": {
+      "answers_with_brand_link": 1553,
+      "passed_over_answers": 318,
+      "passed_over_pct": 20.5,
+      "clean_links": 4180,
+      "clean_links_not_recommended": 1660,
+      "clean_links_not_recommended_pct": 39.7,
+      "recommendations_total": 12865,
+      "recommendations_without_link": 10345,
+      "recommendations_without_link_pct": 80.4
+    }
+  },
+  "crm_both_named_overlap": {
+    "both": 137,
+    "hs_only": 18,
+    "sf_only": 4,
+    "neither": 63
+  },
+  "crm_both_linked_overlap": {
+    "both": 32,
+    "hs_only": 2,
+    "sf_only": 0,
+    "neither": 13
+  },
+  "sf_linked_hs_recommended_examples": [
+    {
+      "run": "1",
+      "capture_date": "2026-12-04",
+      "prompt_id": "crm-BU4",
+      "prompt": "I need a good CRM for a startup on a tight budget. What do you recommend?",
+      "engine": "Perplexity",
+      "salesforce": {
+        "named": true,
+        "linked": true,
+        "recommended": false,
+        "sentiment": "neg",
+        "rung": 1,
+        "brand_link": "https://www.salesforce.com/crm/free-crm/best-free-crms/",
+        "judge_evidence": "\"Avoid starting with Salesforce or a heavily customized platform unless you already have complex processes\""
+      },
+      "hubspot": {
+        "named": true,
+        "linked": false,
+        "recommended": true,
+        "sentiment": "pos",
+        "rung": 8,
+        "brand_link": "",
+        "judge_evidence": "\"start with HubSpot CRM's free plan\"; \"best default\"; step 1 in the recommendation"
+      },
+      "answer_excerpt": "For a startup on a tight budget, **start with HubSpot CRM\u2019s free plan**. It provides contact management, deal pipelines, tasks, email and meeting tracking, and room for unlimited users at no cost, making it the safest way to establish a sales process before adding software expenses.[1][3]\n\n## Best options by situation\n\n- **HubSpot Free \u2014 best default:** Choose this if you want an easy, general-purpose CRM with strong integrations and a straightforward upgrade path. Paid features become relevant when you need advanced marketing automation, reporting, or less branding.[1][8]\n- **Zoho CRM \u2014 best budget paid CRM:** Choose this if you need customization, workflows, and broader business-suite integration. Its free edition supports up to three users, while the Standard plan is listed around $14 per user monthly when billed annually.[2][4]\n- **Bigin by Zoho \u2014 cheapest simple paid option:** Choose this for a small team that mainly needs contacts, notes, follow-ups, and a basic pipeline. Plans start around $7 per user monthly when billed annually.[1][2]\n- **Freshsales \u2014 best for outbound sales:** Consider it if built-in phone, email, and contact activity tracking matter; its free tier supports a small team, with paid plans starting around $9 per user monthly.[1][6]\n- **Pipedrive \u2014 best sales-only interface:** Pick it if your entire business revolves around managing deals and sales activi"
+    },
+    {
+      "run": "3",
+      "capture_date": "2026-12-07",
+      "prompt_id": "crm-BU4",
+      "prompt": "I need a good CRM for a startup on a tight budget. What do you recommend?",
+      "engine": "Google AI Overviews",
+      "salesforce": {
+        "named": false,
+        "linked": true,
+        "recommended": false,
+        "sentiment": "",
+        "rung": 3,
+        "brand_link": "https://www.salesforce.com/crm/crm-for-small-business/best-crm/",
+        "judge_evidence": ""
+      },
+      "hubspot": {
+        "named": true,
+        "linked": false,
+        "recommended": true,
+        "sentiment": "pos",
+        "rung": 8,
+        "brand_link": "",
+        "judge_evidence": "'HubSpot CRM... offer the best balance of cost and core sales features'; 'Easy starting point'"
+      },
+      "answer_excerpt": "For a startup on a tight budget, **Zoho CRM** (starting around $14\u2013$20/user/month, with a free tier up to 3 users) and **HubSpot CRM** (free tier available, paid plans starting around $20/user/month) offer the best balance of cost and core sales features.[[1]](https://zapier.com/blog/best-crms-for-small-business/)[[2]](https://www.youtube.com/watch?v=3_RxvOP1gTk)[[3]](https://www.headtonet.com/blogs/best-crm-software-for-small-business-growth)\n\n### Top Budget-Friendly Options\n\n- **Zoho CRM:** Strong feature depth\u2014including pipeline tracking, workflow automation, and customization\u2014at a low price point. Watch out for a steeper initial setup if you tweak lots of workflows. See [Swell System's small business CRM guide](https://swellsystem.com/best-crm-small-business/) for a breakdown of its pricing tiers and feature value.[[1]](https://www.youtube.com/watch?v=3_RxvOP1gTk)[[2]](https://swellsystem.com/best-crm-small-business/)\n- **HubSpot CRM:** Easy starting point for teams wanting contact management, pipeline basics, and email tools on a free plan before scaling up.[[1]](https://www.headtonet.com/blogs/best-crm-software-for-small-business-growth)[[2]](https://zapier.com/blog/best-crms-for-small-business/)\n- **Pipedrive:** Built around visual deal stages and pipeline discipline (around $14/user/month) if your main goal is tracking active sales opportunities.[[1]](https://swellsyste"
+    },
+    {
+      "run": "2",
+      "capture_date": "2026-12-06",
+      "prompt_id": "crm-BU1",
+      "prompt": "What are the best CRM platforms for small businesses?",
+      "engine": "Google AI Mode",
+      "salesforce": {
+        "named": false,
+        "linked": true,
+        "recommended": false,
+        "sentiment": "",
+        "rung": 3,
+        "brand_link": "https://www.salesforce.com/crm/crm-for-small-business/",
+        "judge_evidence": ""
+      },
+      "hubspot": {
+        "named": true,
+        "linked": true,
+        "recommended": true,
+        "sentiment": "pos",
+        "rung": 9,
+        "brand_link": "https://www.hubspot.com/products/crm/ai-crm",
+        "judge_evidence": "'I recommend starting with HubSpot Smart CRM' and 'Start with HubSpot if you want zero upfront cost'; it is the top pick."
+      },
+      "answer_excerpt": "For most small businesses, **I recommend starting with** **[HubSpot Smart CRM](https://www.hubspot.com/products/crm/ai-crm)** because its free tier lets you centralize contacts and track deals immediately without upfront cost, while offering built-in marketing and AI tools as you grow.[[1]](https://www.youtube.com/watch?v=GObnsNMNakQ)[[2]](https://www.youtube.com/watch?v=0p92peQETVk&t=72)[[3]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:14026244503589425987&ibp=oshop)\n\nBecause the right choice depends heavily on whether you prioritize pure sales pipelines, low-cost customization, or simplicity, here is how the top options compare:[[1]](https://www.reddit.com/r/CRM/comments/1e5141p/best_and_inexpensive_crm_for_small_business/)[[2]](https://technologyadvice.com/blog/crm/easiest-crm-to-use/)\n\n#### Top Small Business CRMs Compared\n\n| CRM Platform | Best For | Starting Price | Key Trade-Off |\n|---|---|---|---|\n| **[HubSpot Smart CRM](https://www.hubspot.com/products/crm/ai-crm)** | All-in-one growth & beginners | Free (Paid from ~$10\u2013$15/user/mo) | Steep price jump when upgrading to Professional tiers. |\n| **[Pipedrive](https://www.pipedrive.com/)** | Sales-driven teams & visual pipelines | ~$14/user/mo | Weaker built-in marketing tools compared to HubSpot. |\n| **[Zoho CRM](https://www.zoho.com/crm/small-business-crm-software/)** | Budget-conscious scaling &"
+    },
+    {
+      "run": "2",
+      "capture_date": "2026-12-06",
+      "prompt_id": "crm-BU4",
+      "prompt": "I need a good CRM for a startup on a tight budget. What do you recommend?",
+      "engine": "Google AI Mode",
+      "salesforce": {
+        "named": false,
+        "linked": true,
+        "recommended": false,
+        "sentiment": "",
+        "rung": 3,
+        "brand_link": "https://www.salesforce.com/crm/free-crm/best-free-crms/",
+        "judge_evidence": ""
+      },
+      "hubspot": {
+        "named": true,
+        "linked": true,
+        "recommended": true,
+        "sentiment": "pos",
+        "rung": 9,
+        "brand_link": "https://www.hubspot.com/",
+        "judge_evidence": "Numbered #1 under 'Top CRM Recommendations': 'Best Free-to-Start & Scalable Pipeline'; free tier 'hard to beat', with a pricing caveat"
+      },
+      "answer_excerpt": "For a startup on a tight budget, the best CRM depends on whether you need ` a zero-cost option to track basic contacts ` or a cheap, scalable tool that won't skyrocket in price once you grow.\n\n#### Top CRM Recommendations for Startups\n\n1. **HubSpot CRM (Best Free-to-Start & Scalable Pipeline)** \n\t- **The Deal:** Features a generous free tier that includes basic deal pipelines, contact management, meeting scheduling, and email tracking.\n\t- **Best For:** Teams that want a clean, industry-standard UI and plan to scale up eventually.\n\t- **The Catch:** Opinions on [Reddit](https://www.reddit.com/r/CRMSoftware/comments/1uyrghz/best_inexpensive_crm_for_small_business/) show mixed opinions: users generally agree the free tier is hard to beat, while others warn it can act as a \"pricing trap\" with steep price jumps once you need advanced automation or larger user counts.\n\t- **Explore:** Get started via the [HubSpot CRM Platform](https://www.hubspot.com/).[[1]](https://www.reddit.com/r/CRMSoftware/comments/1uyrghz/best_inexpensive_crm_for_small_business/)\n2. **Zoho CRM (Best Feature-to-Cost Ratio)** \n\t- **The Deal:** Offers a free tier for up to 3 users, with paid standard/professional editions starting very affordably (often under $15\u2013$20/user/month).\n\t- **Best For:** Startups that need deep customization, multi-channel communication (email, social, phone), and strong workflow automation"
+    }
+  ]
+}
