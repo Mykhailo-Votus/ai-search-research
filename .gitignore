@@ -1,0 +1,7 @@
+studies/*/data/
+__pycache__/
+*.pyc
+.wrangler/
+.env
+.env.*
+.DS_Store
