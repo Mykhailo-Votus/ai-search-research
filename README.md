@@ -2,7 +2,7 @@
 
 Reproducible Python verification scripts, summary outputs, and open-source crawler measurement tools behind the independent AI search research published by **Mykhailo Votus**.
 
-- **Published Research:** https://votus-research.votus9.workers.dev/
+- **Published Research:** https://aisearchlab.dev/
 - **Author:** [Mykhailo Votus](https://www.linkedin.com/in/votus/) (Search & AI Discovery Lead @ SoftServe — strictly independent personal research; zero client or employer data).
 - **Technical SEO & Analytics Notes:** [votus.com.ua](https://votus.com.ua/)
 
@@ -11,7 +11,7 @@ Reproducible Python verification scripts, summary outputs, and open-source crawl
 ## Reproducible Studies
 
 ### 01 · If AI links to your site, does it recommend you? (`2026-12-12`)
-- **Article:** https://votus-research.votus9.workers.dev/research/links-vs-recommendations/
+- **Article:** https://aisearchlab.dev/research/links-vs-recommendations/
 - **Source Dataset:** eSizemore Consulting, *AI Visibility Ladder Study* (`esizemore/ai-visibility-ladder-study`, ODC-By 1.0, DOI: `10.5281/zenodo.25029614`).
 - **Headline verified metrics (8,977 judged answers, 6 AI platforms, 25 industries):**
   - **39.6%** of clean brand links (`3,454 / 8,725`) appeared without a recommendation (**28.8%** ghost citations).
@@ -24,7 +24,7 @@ Reproducible Python verification scripts, summary outputs, and open-source crawl
   ```
 
 ### 02 · Same prompt, 82% different search paths (`2026-12-27`)
-- **Article:** https://votus-research.votus9.workers.dev/research/query-fan-out-divergence/
+- **Article:** https://aisearchlab.dev/research/query-fan-out-divergence/
 - **Source Dataset:** Cloro *Web Search API Benchmark* (`cloro-dev/web-search-api-benchmark`, `runs/agent-2026-11/results`, MIT license — 2,024 tasks, 24,288 runs, 112,198 search queries).
 - **Headline verified metrics (Perplexity Search API vs. Google via SerpApi on the same Claude agent):**
   - Across **495 tasks** with an identical Step-1 query that continued to Step 2, **82.4%** (`408 / 495`) diverged into different Step-2 queries.
