@@ -14,21 +14,21 @@ Reproducible Python verification scripts, summary outputs, and open-source crawl
 - **Article:** https://aisearchlab.dev/research/links-vs-recommendations/
 - **Source Dataset:** eSizemore Consulting, *AI Visibility Ladder Study* (`esizemore/ai-visibility-ladder-study`, ODC-By 1.0, DOI: `10.5281/zenodo.25029614`).
 - **Headline verified metrics (8,977 judged answers, 6 AI platforms, 25 industries):**
-  - **39.6%** of clean brand links (`3,454 / 8,725`) appeared without a recommendation (**28.8%** ghost citations).
-  - **80.4%** of recommendations (`21,688 / 26,959`) had zero links to the brand's site (**73.8%** in B2B software).
-  - **81.4%** of Perplexity brand links were not recommendations vs. **9.9%** on ChatGPT.
+  - **39.6%** of clean brand links (`3,454 / 8,725`) appeared without a recommendation (**13.6%** on `best_options` product-selection prompts vs. **81.8%** on `informational`; **28.8%** ghost citations; **15.1%** excluding ghost citations; **0.21%** negative sentiment).
+  - **80.4%** of recommendations (`21,688 / 26,959`) had zero links to the brand's site (**81.4%** on `best_options`; **73.8%** in B2B software, `6,808 / 9,228`).
+  - **81.4%** of Perplexity brand links were not recommendations (`43.2%` on `best_options`) vs. **9.9%** on ChatGPT (`3.2%` on `best_options`).
 - **Reproduce locally:**
   ```bash
   python studies/01-links-vs-recommendations/fetch_data.py
   python studies/01-links-vs-recommendations/verify.py
   ```
 
-### 02 · Same prompt, 82% different search paths (`2026-12-27`)
+### 02 · Same first query, 83% different next steps: how AI agent search diverges across 12 APIs (`2026-12-27`)
 - **Article:** https://aisearchlab.dev/research/query-fan-out-divergence/
-- **Source Dataset:** Cloro *Web Search API Benchmark* (`cloro-dev/web-search-api-benchmark`, `runs/agent-2026-11/results`, MIT license — 2,024 tasks, 24,288 runs, 112,198 search queries).
-- **Headline verified metrics (Perplexity Search API vs. Google via SerpApi on the same Claude agent):**
-  - Across **495 tasks** with an identical Step-1 query that continued to Step 2, **82.4%** (`408 / 495`) diverged into different Step-2 queries.
-  - **47.9%** shared fewer than half their words; **8.5%** (`42 / 495`) had zero words in common.
+- **Source Dataset:** Cloro *Web Search API Benchmark* (`cloro-dev/web-search-api-benchmark`, `runs/agent-2026-11/results`, MIT license — 2,024 tasks, 24,288 runs, 141,671 logged search calls, 112,198 published query strings).
+- **Headline verified metrics (sequential multi-hop Claude agent search across all 66 search API pairs):**
+  - Across **all 66 provider pairs**, Step-2 query wording differed after an identical Step-1 query in **75.0% to 87.4%** of matched tasks (**median 82.8%**, median `Jaccard < 0.5`: **44.9%**).
+  - Featured pair (**Perplexity Search API vs. Google via SerpApi**, `n = 495` matched tasks): **82.4%** (`408 / 495`) had different Step-2 wording (**74.4%** on FRAMES, **90.4%** on DeepSearchQA); **47.9%** (`237 / 495`) had `Jaccard < 0.5`; **8.5%** (`42 / 495`) had zero words in common.
 - **Reproduce locally:**
   ```bash
   python studies/02-query-fan-out/fetch_and_verify.py

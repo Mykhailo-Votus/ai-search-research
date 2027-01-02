@@ -55,6 +55,13 @@ function toMarkdownUrl(url) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    // Canonical 301 redirect: www.aisearchlab.dev and *.workers.dev -> https://aisearchlab.dev
+    if (url.hostname === "www.aisearchlab.dev" || url.hostname.endsWith(".workers.dev")) {
+      const target = `https://aisearchlab.dev${url.pathname}${url.search}`;
+      return Response.redirect(target, 301);
+    }
+
     const ua = request.headers.get("user-agent") || "";
     const accept = request.headers.get("accept") || "";
     const wantsMarkdown = /text\/markdown/i.test(accept);

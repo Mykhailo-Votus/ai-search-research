@@ -4,8 +4,41 @@
   "providers": 12,
   "unique_tasks": 2024,
   "total_runs": 24288,
+  "total_search_calls": 141671,
   "total_queries": 112198,
+  "queries_by_benchmark": {
+    "frames": 33647,
+    "deepsearchqa": 78551,
+    "browsecomp": 0
+  },
+  "missing_query_runs_by_benchmark": {
+    "browsecomp": 3600
+  },
+  "all_66_pairs_summary": {
+    "pair_count": 66,
+    "min_diff_step2": {
+      "pair": "exa vs serpapi-index",
+      "both_step2": 512,
+      "diff_step2": 384,
+      "diff_step2_pct": 75.0,
+      "jaccard_lt_half_pct": 38.9,
+      "zero_overlap_step2_pct": 6.4
+    },
+    "median_diff_step2_pct": 82.8,
+    "median_jaccard_lt_half_pct": 44.9,
+    "median_zero_overlap_pct": 6.7,
+    "max_diff_step2": {
+      "pair": "cloro vs exa",
+      "both_step2": 414,
+      "diff_step2": 362,
+      "diff_step2_pct": 87.4,
+      "jaccard_lt_half_pct": 50.2,
+      "zero_overlap_step2_pct": 8.0
+    }
+  },
   "perplexity_vs_serpapi": {
+    "provider_a": "perplexity",
+    "provider_b": "serpapi",
     "tasks_with_q1_both": 1724,
     "same_step1": 554,
     "same_step1_pct": 32.1,
@@ -14,59 +47,642 @@
     "same_step2_pct": 17.6,
     "diff_step2": 408,
     "diff_step2_pct": 82.4,
+    "same_wordset_diff_string": 5,
+    "same_wordset_diff_string_pct": 1.0,
+    "jaccard_ge_0_8_diff_string": 67,
+    "jaccard_ge_0_8_diff_string_pct": 13.5,
     "jaccard_lt_half": 237,
     "jaccard_lt_half_pct": 47.9,
     "zero_overlap_step2": 42,
-    "zero_overlap_step2_pct": 8.5
+    "zero_overlap_step2_pct": 8.5,
+    "by_benchmark": {
+      "deepsearchqa": {
+        "both_step2_after_same_step1": 249,
+        "diff_step2": 225,
+        "diff_step2_pct": 90.4,
+        "jaccard_lt_half": 153,
+        "jaccard_lt_half_pct": 61.4,
+        "zero_overlap_step2": 17,
+        "zero_overlap_step2_pct": 6.8
+      },
+      "frames": {
+        "both_step2_after_same_step1": 246,
+        "diff_step2": 183,
+        "diff_step2_pct": 74.4,
+        "jaccard_lt_half": 84,
+        "jaccard_lt_half_pct": 34.1,
+        "zero_overlap_step2": 25,
+        "zero_overlap_step2_pct": 10.2
+      }
+    }
   },
+  "all_66_pairs": [
+    {
+      "pair": "exa vs serpapi-index",
+      "both_step2": 512,
+      "diff_step2": 384,
+      "diff_step2_pct": 75.0,
+      "jaccard_lt_half_pct": 38.9,
+      "zero_overlap_step2_pct": 6.4
+    },
+    {
+      "pair": "brave vs tavily",
+      "both_step2": 561,
+      "diff_step2": 429,
+      "diff_step2_pct": 76.5,
+      "jaccard_lt_half_pct": 38.1,
+      "zero_overlap_step2_pct": 3.4
+    },
+    {
+      "pair": "brave vs serpapi-index",
+      "both_step2": 559,
+      "diff_step2": 428,
+      "diff_step2_pct": 76.6,
+      "jaccard_lt_half_pct": 40.1,
+      "zero_overlap_step2_pct": 4.3
+    },
+    {
+      "pair": "exa vs parallel",
+      "both_step2": 511,
+      "diff_step2": 392,
+      "diff_step2_pct": 76.7,
+      "jaccard_lt_half_pct": 37.2,
+      "zero_overlap_step2_pct": 5.5
+    },
+    {
+      "pair": "brave vs exa",
+      "both_step2": 523,
+      "diff_step2": 406,
+      "diff_step2_pct": 77.6,
+      "jaccard_lt_half_pct": 41.3,
+      "zero_overlap_step2_pct": 5.2
+    },
+    {
+      "pair": "parallel vs serpapi-index",
+      "both_step2": 538,
+      "diff_step2": 420,
+      "diff_step2_pct": 78.1,
+      "jaccard_lt_half_pct": 40.3,
+      "zero_overlap_step2_pct": 6.9
+    },
+    {
+      "pair": "brave vs parallel",
+      "both_step2": 551,
+      "diff_step2": 431,
+      "diff_step2_pct": 78.2,
+      "jaccard_lt_half_pct": 37.9,
+      "zero_overlap_step2_pct": 5.4
+    },
+    {
+      "pair": "exa vs tavily",
+      "both_step2": 527,
+      "diff_step2": 413,
+      "diff_step2_pct": 78.4,
+      "jaccard_lt_half_pct": 42.1,
+      "zero_overlap_step2_pct": 6.3
+    },
+    {
+      "pair": "firecrawl vs keenable",
+      "both_step2": 465,
+      "diff_step2": 366,
+      "diff_step2_pct": 78.7,
+      "jaccard_lt_half_pct": 41.7,
+      "zero_overlap_step2_pct": 6.7
+    },
+    {
+      "pair": "firecrawl vs perplexity",
+      "both_step2": 468,
+      "diff_step2": 369,
+      "diff_step2_pct": 78.8,
+      "jaccard_lt_half_pct": 39.7,
+      "zero_overlap_step2_pct": 4.7
+    },
+    {
+      "pair": "firecrawl vs serpapi",
+      "both_step2": 494,
+      "diff_step2": 391,
+      "diff_step2_pct": 79.1,
+      "jaccard_lt_half_pct": 41.9,
+      "zero_overlap_step2_pct": 6.7
+    },
+    {
+      "pair": "keenable vs serpapi",
+      "both_step2": 466,
+      "diff_step2": 372,
+      "diff_step2_pct": 79.8,
+      "jaccard_lt_half_pct": 47.9,
+      "zero_overlap_step2_pct": 8.6
+    },
+    {
+      "pair": "keenable vs youcom",
+      "both_step2": 473,
+      "diff_step2": 378,
+      "diff_step2_pct": 79.9,
+      "jaccard_lt_half_pct": 47.1,
+      "zero_overlap_step2_pct": 7.4
+    },
+    {
+      "pair": "parallel vs tavily",
+      "both_step2": 536,
+      "diff_step2": 428,
+      "diff_step2_pct": 79.9,
+      "jaccard_lt_half_pct": 42.5,
+      "zero_overlap_step2_pct": 4.9
+    },
+    {
+      "pair": "firecrawl vs youcom",
+      "both_step2": 499,
+      "diff_step2": 402,
+      "diff_step2_pct": 80.6,
+      "jaccard_lt_half_pct": 40.3,
+      "zero_overlap_step2_pct": 5.4
+    },
+    {
+      "pair": "serpapi vs youcom",
+      "both_step2": 516,
+      "diff_step2": 416,
+      "diff_step2_pct": 80.6,
+      "jaccard_lt_half_pct": 40.5,
+      "zero_overlap_step2_pct": 4.5
+    },
+    {
+      "pair": "serpapi-index vs tavily",
+      "both_step2": 559,
+      "diff_step2": 452,
+      "diff_step2_pct": 80.9,
+      "jaccard_lt_half_pct": 42.2,
+      "zero_overlap_step2_pct": 4.8
+    },
+    {
+      "pair": "brave vs keenable",
+      "both_step2": 405,
+      "diff_step2": 328,
+      "diff_step2_pct": 81.0,
+      "jaccard_lt_half_pct": 46.7,
+      "zero_overlap_step2_pct": 7.4
+    },
+    {
+      "pair": "keenable vs parallel",
+      "both_step2": 391,
+      "diff_step2": 317,
+      "diff_step2_pct": 81.1,
+      "jaccard_lt_half_pct": 40.2,
+      "zero_overlap_step2_pct": 8.7
+    },
+    {
+      "pair": "brave vs firecrawl",
+      "both_step2": 447,
+      "diff_step2": 363,
+      "diff_step2_pct": 81.2,
+      "jaccard_lt_half_pct": 45.6,
+      "zero_overlap_step2_pct": 7.4
+    },
+    {
+      "pair": "keenable vs perplexity",
+      "both_step2": 455,
+      "diff_step2": 371,
+      "diff_step2_pct": 81.5,
+      "jaccard_lt_half_pct": 36.0,
+      "zero_overlap_step2_pct": 5.1
+    },
+    {
+      "pair": "cloro-noaio vs serpapi",
+      "both_step2": 534,
+      "diff_step2": 436,
+      "diff_step2_pct": 81.6,
+      "jaccard_lt_half_pct": 39.0,
+      "zero_overlap_step2_pct": 5.2
+    },
+    {
+      "pair": "cloro vs serpapi",
+      "both_step2": 505,
+      "diff_step2": 413,
+      "diff_step2_pct": 81.8,
+      "jaccard_lt_half_pct": 39.4,
+      "zero_overlap_step2_pct": 5.3
+    },
+    {
+      "pair": "perplexity vs youcom",
+      "both_step2": 474,
+      "diff_step2": 388,
+      "diff_step2_pct": 81.9,
+      "jaccard_lt_half_pct": 40.9,
+      "zero_overlap_step2_pct": 7.6
+    },
+    {
+      "pair": "cloro vs youcom",
+      "both_step2": 477,
+      "diff_step2": 391,
+      "diff_step2_pct": 82.0,
+      "jaccard_lt_half_pct": 46.1,
+      "zero_overlap_step2_pct": 4.4
+    },
+    {
+      "pair": "brave vs youcom",
+      "both_step2": 436,
+      "diff_step2": 358,
+      "diff_step2_pct": 82.1,
+      "jaccard_lt_half_pct": 38.1,
+      "zero_overlap_step2_pct": 5.0
+    },
+    {
+      "pair": "cloro vs keenable",
+      "both_step2": 455,
+      "diff_step2": 374,
+      "diff_step2_pct": 82.2,
+      "jaccard_lt_half_pct": 42.2,
+      "zero_overlap_step2_pct": 7.3
+    },
+    {
+      "pair": "parallel vs perplexity",
+      "both_step2": 409,
+      "diff_step2": 336,
+      "diff_step2_pct": 82.2,
+      "jaccard_lt_half_pct": 38.9,
+      "zero_overlap_step2_pct": 7.1
+    },
+    {
+      "pair": "perplexity vs serpapi",
+      "both_step2": 495,
+      "diff_step2": 408,
+      "diff_step2_pct": 82.4,
+      "jaccard_lt_half_pct": 47.9,
+      "zero_overlap_step2_pct": 8.5
+    },
+    {
+      "pair": "brave vs serpapi",
+      "both_step2": 451,
+      "diff_step2": 373,
+      "diff_step2_pct": 82.7,
+      "jaccard_lt_half_pct": 45.7,
+      "zero_overlap_step2_pct": 6.7
+    },
+    {
+      "pair": "cloro vs perplexity",
+      "both_step2": 433,
+      "diff_step2": 358,
+      "diff_step2_pct": 82.7,
+      "jaccard_lt_half_pct": 44.1,
+      "zero_overlap_step2_pct": 6.7
+    },
+    {
+      "pair": "cloro-noaio vs keenable",
+      "both_step2": 497,
+      "diff_step2": 411,
+      "diff_step2_pct": 82.7,
+      "jaccard_lt_half_pct": 53.1,
+      "zero_overlap_step2_pct": 10.7
+    },
+    {
+      "pair": "cloro vs firecrawl",
+      "both_step2": 458,
+      "diff_step2": 379,
+      "diff_step2_pct": 82.8,
+      "jaccard_lt_half_pct": 43.9,
+      "zero_overlap_step2_pct": 7.4
+    },
+    {
+      "pair": "exa vs youcom",
+      "both_step2": 415,
+      "diff_step2": 344,
+      "diff_step2_pct": 82.9,
+      "jaccard_lt_half_pct": 48.4,
+      "zero_overlap_step2_pct": 7.2
+    },
+    {
+      "pair": "cloro-noaio vs youcom",
+      "both_step2": 506,
+      "diff_step2": 421,
+      "diff_step2_pct": 83.2,
+      "jaccard_lt_half_pct": 45.5,
+      "zero_overlap_step2_pct": 4.2
+    },
+    {
+      "pair": "exa vs keenable",
+      "both_step2": 408,
+      "diff_step2": 340,
+      "diff_step2_pct": 83.3,
+      "jaccard_lt_half_pct": 42.6,
+      "zero_overlap_step2_pct": 7.6
+    },
+    {
+      "pair": "brave vs perplexity",
+      "both_step2": 423,
+      "diff_step2": 353,
+      "diff_step2_pct": 83.5,
+      "jaccard_lt_half_pct": 45.2,
+      "zero_overlap_step2_pct": 8.7
+    },
+    {
+      "pair": "cloro-noaio vs firecrawl",
+      "both_step2": 526,
+      "diff_step2": 439,
+      "diff_step2_pct": 83.5,
+      "jaccard_lt_half_pct": 43.2,
+      "zero_overlap_step2_pct": 5.9
+    },
+    {
+      "pair": "cloro-noaio vs perplexity",
+      "both_step2": 484,
+      "diff_step2": 404,
+      "diff_step2_pct": 83.5,
+      "jaccard_lt_half_pct": 48.1,
+      "zero_overlap_step2_pct": 9.1
+    },
+    {
+      "pair": "parallel vs youcom",
+      "both_step2": 430,
+      "diff_step2": 359,
+      "diff_step2_pct": 83.5,
+      "jaccard_lt_half_pct": 44.4,
+      "zero_overlap_step2_pct": 6.0
+    },
+    {
+      "pair": "perplexity vs tavily",
+      "both_step2": 407,
+      "diff_step2": 340,
+      "diff_step2_pct": 83.5,
+      "jaccard_lt_half_pct": 43.2,
+      "zero_overlap_step2_pct": 7.1
+    },
+    {
+      "pair": "cloro-noaio vs parallel",
+      "both_step2": 428,
+      "diff_step2": 358,
+      "diff_step2_pct": 83.6,
+      "jaccard_lt_half_pct": 48.8,
+      "zero_overlap_step2_pct": 6.1
+    },
+    {
+      "pair": "perplexity vs serpapi-index",
+      "both_step2": 422,
+      "diff_step2": 355,
+      "diff_step2_pct": 84.1,
+      "jaccard_lt_half_pct": 48.6,
+      "zero_overlap_step2_pct": 9.0
+    },
+    {
+      "pair": "brave vs cloro",
+      "both_step2": 423,
+      "diff_step2": 356,
+      "diff_step2_pct": 84.2,
+      "jaccard_lt_half_pct": 48.5,
+      "zero_overlap_step2_pct": 6.4
+    },
+    {
+      "pair": "firecrawl vs parallel",
+      "both_step2": 428,
+      "diff_step2": 361,
+      "diff_step2_pct": 84.3,
+      "jaccard_lt_half_pct": 44.6,
+      "zero_overlap_step2_pct": 6.5
+    },
+    {
+      "pair": "cloro vs cloro-noaio",
+      "both_step2": 508,
+      "diff_step2": 429,
+      "diff_step2_pct": 84.4,
+      "jaccard_lt_half_pct": 46.3,
+      "zero_overlap_step2_pct": 7.3
+    },
+    {
+      "pair": "firecrawl vs tavily",
+      "both_step2": 435,
+      "diff_step2": 367,
+      "diff_step2_pct": 84.4,
+      "jaccard_lt_half_pct": 46.2,
+      "zero_overlap_step2_pct": 6.4
+    },
+    {
+      "pair": "keenable vs tavily",
+      "both_step2": 407,
+      "diff_step2": 344,
+      "diff_step2_pct": 84.5,
+      "jaccard_lt_half_pct": 48.2,
+      "zero_overlap_step2_pct": 6.1
+    },
+    {
+      "pair": "brave vs cloro-noaio",
+      "both_step2": 438,
+      "diff_step2": 372,
+      "diff_step2_pct": 84.9,
+      "jaccard_lt_half_pct": 51.4,
+      "zero_overlap_step2_pct": 8.4
+    },
+    {
+      "pair": "exa vs serpapi",
+      "both_step2": 420,
+      "diff_step2": 357,
+      "diff_step2_pct": 85.0,
+      "jaccard_lt_half_pct": 51.9,
+      "zero_overlap_step2_pct": 11.2
+    },
+    {
+      "pair": "serpapi vs tavily",
+      "both_step2": 428,
+      "diff_step2": 364,
+      "diff_step2_pct": 85.0,
+      "jaccard_lt_half_pct": 44.2,
+      "zero_overlap_step2_pct": 6.8
+    },
+    {
+      "pair": "cloro vs parallel",
+      "both_step2": 413,
+      "diff_step2": 352,
+      "diff_step2_pct": 85.2,
+      "jaccard_lt_half_pct": 47.0,
+      "zero_overlap_step2_pct": 7.3
+    },
+    {
+      "pair": "exa vs perplexity",
+      "both_step2": 386,
+      "diff_step2": 329,
+      "diff_step2_pct": 85.2,
+      "jaccard_lt_half_pct": 42.0,
+      "zero_overlap_step2_pct": 6.7
+    },
+    {
+      "pair": "serpapi vs serpapi-index",
+      "both_step2": 460,
+      "diff_step2": 392,
+      "diff_step2_pct": 85.2,
+      "jaccard_lt_half_pct": 46.3,
+      "zero_overlap_step2_pct": 7.2
+    },
+    {
+      "pair": "firecrawl vs serpapi-index",
+      "both_step2": 450,
+      "diff_step2": 384,
+      "diff_step2_pct": 85.3,
+      "jaccard_lt_half_pct": 49.1,
+      "zero_overlap_step2_pct": 4.9
+    },
+    {
+      "pair": "parallel vs serpapi",
+      "both_step2": 421,
+      "diff_step2": 359,
+      "diff_step2_pct": 85.3,
+      "jaccard_lt_half_pct": 49.2,
+      "zero_overlap_step2_pct": 8.8
+    },
+    {
+      "pair": "serpapi-index vs youcom",
+      "both_step2": 441,
+      "diff_step2": 376,
+      "diff_step2_pct": 85.3,
+      "jaccard_lt_half_pct": 47.8,
+      "zero_overlap_step2_pct": 4.8
+    },
+    {
+      "pair": "tavily vs youcom",
+      "both_step2": 441,
+      "diff_step2": 376,
+      "diff_step2_pct": 85.3,
+      "jaccard_lt_half_pct": 45.8,
+      "zero_overlap_step2_pct": 5.0
+    },
+    {
+      "pair": "cloro vs tavily",
+      "both_step2": 418,
+      "diff_step2": 357,
+      "diff_step2_pct": 85.4,
+      "jaccard_lt_half_pct": 45.7,
+      "zero_overlap_step2_pct": 5.7
+    },
+    {
+      "pair": "exa vs firecrawl",
+      "both_step2": 407,
+      "diff_step2": 348,
+      "diff_step2_pct": 85.5,
+      "jaccard_lt_half_pct": 44.5,
+      "zero_overlap_step2_pct": 7.4
+    },
+    {
+      "pair": "cloro-noaio vs exa",
+      "both_step2": 415,
+      "diff_step2": 356,
+      "diff_step2_pct": 85.8,
+      "jaccard_lt_half_pct": 51.6,
+      "zero_overlap_step2_pct": 11.1
+    },
+    {
+      "pair": "cloro-noaio vs tavily",
+      "both_step2": 438,
+      "diff_step2": 376,
+      "diff_step2_pct": 85.8,
+      "jaccard_lt_half_pct": 49.8,
+      "zero_overlap_step2_pct": 6.4
+    },
+    {
+      "pair": "keenable vs serpapi-index",
+      "both_step2": 432,
+      "diff_step2": 373,
+      "diff_step2_pct": 86.3,
+      "jaccard_lt_half_pct": 51.2,
+      "zero_overlap_step2_pct": 8.8
+    },
+    {
+      "pair": "cloro-noaio vs serpapi-index",
+      "both_step2": 470,
+      "diff_step2": 406,
+      "diff_step2_pct": 86.4,
+      "jaccard_lt_half_pct": 45.3,
+      "zero_overlap_step2_pct": 6.2
+    },
+    {
+      "pair": "cloro vs serpapi-index",
+      "both_step2": 429,
+      "diff_step2": 374,
+      "diff_step2_pct": 87.2,
+      "jaccard_lt_half_pct": 51.5,
+      "zero_overlap_step2_pct": 6.8
+    },
+    {
+      "pair": "cloro vs exa",
+      "both_step2": 414,
+      "diff_step2": 362,
+      "diff_step2_pct": 87.4,
+      "jaccard_lt_half_pct": 50.2,
+      "zero_overlap_step2_pct": 8.0
+    }
+  ],
   "zero_overlap_examples": [
     {
       "task_id": "ds127",
-      "dataset": "unknown",
+      "dataset": "deepsearchqa",
       "question": "According to the Council on Tall Buildings and Urban Habitat information on the tallest buildings in the world in 1990, from number 44 to 46 on the list, which respective city has the oldest current mayor as of the 2nd of January 2024?",
       "step1_same": "CTBUH tallest buildings in the world 1990 list",
       "perplexity_step2": "Jim Kenney Philadelphia mayor born",
       "serpapi_step2": "Council on Tall Buildings and Urban Habitat 1990 ranking tallest buildings 44 45 46",
+      "perplexity_search_count": 5,
+      "serpapi_search_count": 10,
+      "perplexity_correct": 1.0,
+      "serpapi_correct": 0.0,
       "perplexity_all": [
         "CTBUH tallest buildings in the world 1990 list",
         "Jim Kenney Philadelphia mayor born",
         "Eric Adams New York City mayor born date of birth",
-        "Jacob Frey Minneapolis mayor born"
+        "Jacob Frey Minneapolis mayor born",
+        "Cherelle Parker mayor of Philadelphia born sworn in January 2, 2024"
       ],
       "serpapi_all": [
         "CTBUH tallest buildings in the world 1990 list",
         "Council on Tall Buildings and Urban Habitat 1990 ranking tallest buildings 44 45 46",
         "1990 Tallest Buildings Ranking by Council on Tall Buildings and Urban Habitat",
-        "ctbuh.org 1990 tallest buildings in the world list rank city height"
+        "ctbuh.org 1990 tallest buildings in the world list rank city height",
+        "Council on Tall Buildings 1990 ranking Columbia Center Seattle 44th 45th 46th tallest",
+        "\"1990\" tallest buildings CTBUH list Bank of China Tower Hong Kong Texas Commerce Tower ranking 40 41 42 43 44 45 46 47",
+        "Council on Tall Buildings and Urban Habitat list of world's tallest buildings 1990 by height",
+        "CTBUH \"tallest buildings\" 1990 ranking table rank building city completed height floors",
+        "scraperbase historic list 200 tallest skyscrapers completed until 1990",
+        "tallest buildings in the world 1990 Council on Tall Buildings list Chicago Houston Dallas Los Angeles ranked 44th 46th"
       ]
     },
     {
       "task_id": "ds138",
-      "dataset": "unknown",
+      "dataset": "deepsearchqa",
       "question": "Which of the 1994 inductees to the Memphis Wrestling Hall of Fame lived the longest?",
       "step1_same": "Memphis Wrestling Hall of Fame 1994 inductees",
       "perplexity_step2": "Sputnik Monroe wrestler born died date",
       "serpapi_step2": "Memphis Wrestling Hall of Fame class of 1994 inducted",
+      "perplexity_search_count": 9,
+      "serpapi_search_count": 9,
+      "perplexity_correct": 0.5,
+      "serpapi_correct": 1.0,
       "perplexity_all": [
         "Memphis Wrestling Hall of Fame 1994 inductees",
         "Sputnik Monroe wrestler born died date",
         "Tojo Yamamoto wrestler died date of death born",
-        "Tommy Gilbert Memphis wrestler referee promoter died"
+        "Tommy Gilbert Memphis wrestler referee promoter died",
+        "Lance Russell Memphis announcer died born",
+        "Jerry Jarrett Memphis promoter died born",
+        "Al Greene Don Greene Greene brothers wrestlers Memphis died",
+        "Christine Jarrett Memphis died",
+        "Sam Bass wrestler Memphis died born"
       ],
       "serpapi_all": [
         "Memphis Wrestling Hall of Fame 1994 inductees",
         "Memphis Wrestling Hall of Fame class of 1994 inducted",
         "Memphis Wrestling Hall of Fame Wikipedia class of 1994 Tojo Yamamoto Sputnik Monroe Lance Russell Christine Jarrett",
-        "Sputnik Monroe wrestler born died"
+        "Sputnik Monroe wrestler born died",
+        "Lance Russell Memphis announcer born died",
+        "Christine Jarrett Memphis died",
+        "Al Greene Don Greene Memphis wrestling brothers died",
+        "Tommy Gilbert wrestler died",
+        "Jerry Jarrett promoter Memphis died"
       ]
     },
     {
       "task_id": "ds173",
-      "dataset": "unknown",
+      "dataset": "deepsearchqa",
       "question": "Provide a list of major urban areas listed in the CIA World Factbook entry for the country that contains the university that is affiliated with all of the authors of the first article of the May-June 2022 issue of Medical Laboratory Journal.",
       "step1_same": "Medical Laboratory Journal May-June 2022 issue first article",
       "perplexity_step2": "Evaluation of Soft Tissue Tumors by Fine Needle Aspiration Cytology Correlation Histopathology Pandit Siddegowda Shoba affiliation",
       "serpapi_step2": "Medical Laboratory Journal 2022 volume 16 issue 3 May-June article authors",
+      "perplexity_search_count": 3,
+      "serpapi_search_count": 10,
+      "perplexity_correct": 1.0,
+      "serpapi_correct": 0.0,
       "perplexity_all": [
         "Medical Laboratory Journal May-June 2022 issue first article",
         "Evaluation of Soft Tissue Tumors by Fine Needle Aspiration Cytology Correlation Histopathology Pandit Siddegowda Shoba affiliation",
@@ -76,36 +692,58 @@
         "Medical Laboratory Journal May-June 2022 issue first article",
         "Medical Laboratory Journal 2022 volume 16 issue 3 May-June article authors",
         "Medical Laboratory Journal Volume 16 Issue 3 (May-Jun 2022) P. 1 article",
-        "Volume 16, Issue 3 (May-Jun 2022) Medical Laboratory Journal goums browse"
+        "Volume 16, Issue 3 (May-Jun 2022) Medical Laboratory Journal goums browse",
+        "Volume 16 - Number 3 - 2022-5 Medical Laboratory Journal",
+        "Evaluation of Soft Tissue Tumors by Fine Needle Aspiration Cytology Medical Laboratory Journal authors",
+        "Medical Laboratory Journal mag_id=67 browse Volume 16 Issue 3 P. 1-",
+        "Medical Laboratory Journal 2022 16(3) May-Jun article Golestan University of Medical Sciences authors affiliation",
+        "10.61186/mlj.16.3.1",
+        "Evaluation of Soft Tissue Tumors by Fine Needle Aspiration Cytology Pandit Siddegowda Shoba affiliation university department of pathology"
       ]
     },
     {
       "task_id": "ds200",
-      "dataset": "unknown",
+      "dataset": "deepsearchqa",
       "question": "As of 2023, out of the US states where lane filtering (not shoulder surfing) is explicitly legal for motorcyclists (according to worldpopulationreview.com), which state (excluding California) saw the highest percentage increase in motorcycles involved in fatal crashes (excluding single-vehicle crashes, according to FARS data), when comparing the year its lane filtering law took effect to the year after? For example, if a lane filtering law took effect in a US state on June 1, 2021, compare the FARS data from 2021 to 2022.",
       "step1_same": "worldpopulationreview lane filtering legal states motorcycles",
       "perplexity_step2": "FARS motorcycles involved in fatal crashes Utah 2019 2020 not single-vehicle",
       "serpapi_step2": "Lane Splitting Legal States 2026 worldpopulationreview",
+      "perplexity_search_count": 6,
+      "serpapi_search_count": 10,
+      "perplexity_correct": 0.5,
+      "serpapi_correct": 0.0,
       "perplexity_all": [
         "worldpopulationreview lane filtering legal states motorcycles",
         "FARS motorcycles involved in fatal crashes Utah 2019 2020 not single-vehicle",
         "NHTSA FARS motorcycle fatal crashes by state 2021 2022 multiple-vehicle",
-        "FARS Encyclopedia motorcycles involved in fatal crashes by state Montana 2022 multiple-vehicle crashes"
+        "FARS Encyclopedia motorcycles involved in fatal crashes by state Montana 2022 multiple-vehicle crashes",
+        "Arizona SB1273 lane filtering law effective date 2022",
+        "peoplesjustice fatal-crashes-motorcycles.csv Montana Arizona multi_vehicle_deaths"
       ],
       "serpapi_all": [
         "worldpopulationreview lane filtering legal states motorcycles",
         "Lane Splitting Legal States 2026 worldpopulationreview",
         "worldpopulationreview lane splitting legal states Utah Montana Arizona lane filtering explicitly legal list",
-        "worldpopulationreview lane splitting legal states Montana lane filtering legal explicitly"
+        "worldpopulationreview lane splitting legal states Montana lane filtering legal explicitly",
+        "\"Lane splitting legal states\" Montana Legal lane filtering allows motorcycles worldpopulationreview",
+        "\"Lane Splitting Legal States 2026\" Arizona Legal Utah Legal Hawaii Colorado Minnesota",
+        "Arizona SB1273 lane filtering law effective date motorcycles",
+        "Utah lane filtering law effective date 2019 motorcycle HB",
+        "FARS motorcycles involved in fatal crashes by state 2019 2020 Utah number of motorcycles multiple-vehicle",
+        "Montana motorcycle fatal crashes 2021 2022 FARS number of motorcycles involved"
       ]
     },
     {
       "task_id": "ds220",
-      "dataset": "unknown",
+      "dataset": "deepsearchqa",
       "question": "I'm researching the impact of the global financial crisis on different economies in the years after the crisis. According to World Bank, out of the 5 countries (excluding Turks and Caicos Islands and Northern Mariana Islands) with the lowest growth rate of GDP in 2009 which had the highest mean inflation (consumer prices) over the three following years (2010, 2011 and 2012)?",
       "step1_same": "World Bank GDP growth annual % 2009 lowest countries list",
       "perplexity_step2": "World Bank inflation consumer prices annual % FP.CPI.TOTL.ZG Latvia Lithuania Estonia Ukraine Botswana 2010 2011 2012",
       "serpapi_step2": "WITS country profile GDP growth 2009 Turks and Caicos Northern Mariana Islands",
+      "perplexity_search_count": 2,
+      "serpapi_search_count": 10,
+      "perplexity_correct": 1.0,
+      "serpapi_correct": 0.0,
       "perplexity_all": [
         "World Bank GDP growth annual % 2009 lowest countries list",
         "World Bank inflation consumer prices annual % FP.CPI.TOTL.ZG Latvia Lithuania Estonia Ukraine Botswana 2010 2011 2012"
@@ -114,7 +752,13 @@
         "World Bank GDP growth annual % 2009 lowest countries list",
         "WITS country profile GDP growth 2009 Turks and Caicos Northern Mariana Islands",
         "GDP growth 2009 lowest negative growth rates countries ranking worst 2009 recession",
-        "bizstats real GDP growth rate ranking 2009 lowest countries"
+        "bizstats real GDP growth rate ranking 2009 lowest countries",
+        "GDP Growth Rate by Country in 2009 Latvia -16.0% Lithuania Ukraine Estonia Japan ranking",
+        "bizstats-dashboard GDP growth rate 2009 ranking Turks and Caicos Islands -19.6%",
+        "World Bank 2009 GDP growth annual percent table Latvia Lithuania Ukraine Estonia Armenia most negative",
+        "GDP Growth Rate by Country in 2009 World ranking of GDP Growth Rate in 2009 (210 countries) lowest",
+        "WITS GDP growth By Country and Region in annual % 2009 Turks and Caicos Islands Northern Mariana Islands Latvia",
+        "2009 GDP growth Ukraine -14.8 Lithuania -14.7 Estonia -14.1 Latvia -18 contraction list of countries"
       ]
     }
   ]

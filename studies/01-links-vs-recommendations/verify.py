@@ -59,13 +59,26 @@ def main():
     ans_linked_passed_over = []  # >=1 clean-linked brand NOT rec AND >=1 other tracked brand rec
     ans_linked_none_rec = []  # >=1 clean-linked brand, NONE of the linked brands rec
 
-    by_engine = defaultdict(lambda: {"with_link": 0, "passed_over": 0, "recs_total": 0, "recs_no_link": 0, "clean_links": 0, "clean_links_not_rec": 0})
+    by_engine = defaultdict(lambda: {
+        "with_link": 0, "passed_over": 0, "recs_total": 0, "recs_no_link": 0,
+        "clean_links": 0, "clean_links_not_rec": 0, "clean_links_neg": 0,
+        "named_clean_links": 0, "named_clean_links_not_rec": 0,
+    })
     by_kind = defaultdict(lambda: {"with_link": 0, "passed_over": 0, "recs_total": 0, "recs_no_link": 0, "clean_links": 0, "clean_links_not_rec": 0})
+    by_prompt_type = defaultdict(lambda: {
+        "clean_links": 0, "clean_links_not_rec": 0,
+        "named_clean_links": 0, "named_clean_links_not_rec": 0,
+        "recs_total": 0, "recs_no_link": 0,
+        "by_engine": defaultdict(lambda: {"clean_links": 0, "clean_links_not_rec": 0}),
+    })
+    b2b_best_options = {"clean_links": 0, "clean_links_not_rec": 0, "recs_total": 0, "recs_no_link": 0}
 
     total_clean_links = 0
     clean_links_not_rec = 0
     clean_links_ghost = 0
     clean_links_neg = 0
+    total_named_clean_links = 0
+    named_clean_links_not_rec = 0
     total_recs = 0
     recs_without_link = 0
 
@@ -73,6 +86,7 @@ def main():
         a = ans_map[k]
         eng = a["engine_name"]
         kind = industries[a["industry"]]["kind"]
+        ptype = prompts[a["prompt_id"]]["prompt_type"]
         cells = cells_by_ans[k]
 
         clean_linked = [c for c in cells if c["linked"] == "1" and c.get("linked_via_named_sibling") != "1"]
@@ -82,23 +96,46 @@ def main():
             total_recs += 1
             by_engine[eng]["recs_total"] += 1
             by_kind[kind]["recs_total"] += 1
+            by_prompt_type[ptype]["recs_total"] += 1
+            if kind == "B2B software" and ptype == "best_options":
+                b2b_best_options["recs_total"] += 1
             if c["linked"] != "1":
                 recs_without_link += 1
                 by_engine[eng]["recs_no_link"] += 1
                 by_kind[kind]["recs_no_link"] += 1
+                by_prompt_type[ptype]["recs_no_link"] += 1
+                if kind == "B2B software" and ptype == "best_options":
+                    b2b_best_options["recs_no_link"] += 1
 
         for c in clean_linked:
             total_clean_links += 1
             by_engine[eng]["clean_links"] += 1
             by_kind[kind]["clean_links"] += 1
+            by_prompt_type[ptype]["clean_links"] += 1
+            by_prompt_type[ptype]["by_engine"][eng]["clean_links"] += 1
+            if kind == "B2B software" and ptype == "best_options":
+                b2b_best_options["clean_links"] += 1
             if c["recommended"] != "1":
                 clean_links_not_rec += 1
                 by_engine[eng]["clean_links_not_rec"] += 1
                 by_kind[kind]["clean_links_not_rec"] += 1
+                by_prompt_type[ptype]["clean_links_not_rec"] += 1
+                by_prompt_type[ptype]["by_engine"][eng]["clean_links_not_rec"] += 1
+                if kind == "B2B software" and ptype == "best_options":
+                    b2b_best_options["clean_links_not_rec"] += 1
             if c["named"] != "1":
                 clean_links_ghost += 1
+            else:
+                total_named_clean_links += 1
+                by_engine[eng]["named_clean_links"] += 1
+                by_prompt_type[ptype]["named_clean_links"] += 1
+                if c["recommended"] != "1":
+                    named_clean_links_not_rec += 1
+                    by_engine[eng]["named_clean_links_not_rec"] += 1
+                    by_prompt_type[ptype]["named_clean_links_not_rec"] += 1
             if c["rung"] == "1":
                 clean_links_neg += 1
+                by_engine[eng]["clean_links_neg"] += 1
 
         if clean_linked:
             ans_with_clean_link.append(k)
@@ -125,7 +162,8 @@ def main():
     print(f"  Total clean brand-link cells: {total_clean_links:,}")
     print(f"  Clean links NOT recommended: {clean_links_not_rec:,} ({clean_links_not_rec/total_clean_links*100:.1f}%)")
     print(f"  Ghost citations (linked, never named): {clean_links_ghost:,} ({clean_links_ghost/total_clean_links*100:.1f}%)")
-    print(f"  Linked with negative sentiment (rung 1): {clean_links_neg:,} ({clean_links_neg/total_clean_links*100:.1f}%)")
+    print(f"  Named + linked NOT recommended (excl. ghosts): {named_clean_links_not_rec:,} / {total_named_clean_links:,} ({named_clean_links_not_rec/total_named_clean_links*100:.1f}%)")
+    print(f"  Linked with negative sentiment (rung 1): {clean_links_neg:,} ({clean_links_neg/total_clean_links*100:.2f}%)")
     print(f"  Total brand recommendations: {total_recs:,}")
     print(f"  Recommendations WITHOUT link to brand site: {recs_without_link:,} ({recs_without_link/total_recs*100:.1f}%)")
 
@@ -135,7 +173,9 @@ def main():
         p_over = (d["passed_over"] / d["with_link"] * 100) if d["with_link"] else 0
         p_nolink = (d["recs_no_link"] / d["recs_total"] * 100) if d["recs_total"] else 0
         p_link_not_rec = (d["clean_links_not_rec"] / d["clean_links"] * 100) if d["clean_links"] else 0
-        print(f"  {eng:20s} | link_ans={d['with_link']:4d} | passed_over={d['passed_over']:3d} ({p_over:5.1f}%) | link_not_rec={p_link_not_rec:5.1f}% | recs={d['recs_total']:5d} | rec_no_link={p_nolink:5.1f}%")
+        p_named_not_rec = (d["named_clean_links_not_rec"] / d["named_clean_links"] * 100) if d["named_clean_links"] else 0
+        p_neg = (d["clean_links_neg"] / d["clean_links"] * 100) if d["clean_links"] else 0
+        print(f"  {eng:20s} | link_ans={d['with_link']:4d} | passed_over={d['passed_over']:3d} ({p_over:5.1f}%) | link_not_rec={p_link_not_rec:5.1f}% | named_not_rec={p_named_not_rec:5.1f}% | neg={d['clean_links_neg']} ({p_neg:.2f}%) | rec_no_link={p_nolink:5.1f}%")
         engine_summary[eng] = {
             "answers_with_brand_link": d["with_link"],
             "passed_over_answers": d["passed_over"],
@@ -143,10 +183,53 @@ def main():
             "clean_links": d["clean_links"],
             "clean_links_not_recommended": d["clean_links_not_rec"],
             "clean_links_not_recommended_pct": round(p_link_not_rec, 1),
+            "named_clean_links": d["named_clean_links"],
+            "named_clean_links_not_recommended": d["named_clean_links_not_rec"],
+            "named_clean_links_not_recommended_pct": round(p_named_not_rec, 1),
+            "linked_with_negative_sentiment": d["clean_links_neg"],
+            "linked_with_negative_sentiment_pct": round(p_neg, 2),
             "recommendations_total": d["recs_total"],
             "recommendations_without_link": d["recs_no_link"],
             "recommendations_without_link_pct": round(p_nolink, 1),
         }
+
+    print("\n=== BY PROMPT TYPE (INTENT) ===")
+    prompt_type_summary = {}
+    for ptype, d in sorted(by_prompt_type.items()):
+        p_link_not_rec = (d["clean_links_not_rec"] / d["clean_links"] * 100) if d["clean_links"] else 0
+        p_named_not_rec = (d["named_clean_links_not_rec"] / d["named_clean_links"] * 100) if d["named_clean_links"] else 0
+        p_nolink = (d["recs_no_link"] / d["recs_total"] * 100) if d["recs_total"] else 0
+        print(f"  {ptype:15s} | links_not_rec={d['clean_links_not_rec']:4d}/{d['clean_links']:4d} ({p_link_not_rec:5.1f}%) | named_not_rec={p_named_not_rec:5.1f}% | rec_no_link={d['recs_no_link']:5d}/{d['recs_total']:5d} ({p_nolink:5.1f}%)")
+        eng_breakdown = {}
+        for eng, ed in sorted(d["by_engine"].items()):
+            ep = (ed["clean_links_not_rec"] / ed["clean_links"] * 100) if ed["clean_links"] else 0
+            eng_breakdown[eng] = {
+                "clean_links": ed["clean_links"],
+                "clean_links_not_recommended": ed["clean_links_not_rec"],
+                "clean_links_not_recommended_pct": round(ep, 1),
+            }
+        prompt_type_summary[ptype] = {
+            "clean_links": d["clean_links"],
+            "clean_links_not_recommended": d["clean_links_not_rec"],
+            "clean_links_not_recommended_pct": round(p_link_not_rec, 1),
+            "named_clean_links": d["named_clean_links"],
+            "named_clean_links_not_recommended": d["named_clean_links_not_rec"],
+            "named_clean_links_not_recommended_pct": round(p_named_not_rec, 1),
+            "recommendations_total": d["recs_total"],
+            "recommendations_without_link": d["recs_no_link"],
+            "recommendations_without_link_pct": round(p_nolink, 1),
+            "by_engine": eng_breakdown,
+        }
+
+    b2b_bo_summary = {
+        "clean_links": b2b_best_options["clean_links"],
+        "clean_links_not_recommended": b2b_best_options["clean_links_not_rec"],
+        "clean_links_not_recommended_pct": round(b2b_best_options["clean_links_not_rec"] / b2b_best_options["clean_links"] * 100, 1),
+        "recommendations_total": b2b_best_options["recs_total"],
+        "recommendations_without_link": b2b_best_options["recs_no_link"],
+        "recommendations_without_link_pct": round(b2b_best_options["recs_no_link"] / b2b_best_options["recs_total"] * 100, 1),
+    }
+    print(f"  B2B best_options| links_not_rec={b2b_bo_summary['clean_links_not_recommended']}/{b2b_bo_summary['clean_links']} ({b2b_bo_summary['clean_links_not_recommended_pct']}%) | rec_no_link={b2b_bo_summary['recommendations_without_link']}/{b2b_bo_summary['recommendations_total']} ({b2b_bo_summary['recommendations_without_link_pct']}%)")
 
     print("\n=== BY INDUSTRY KIND ===")
     kind_summary = {}
@@ -263,11 +346,17 @@ def main():
         "clean_brand_links_not_recommended_pct": round(clean_links_not_rec / total_clean_links * 100, 1),
         "ghost_citations": clean_links_ghost,
         "ghost_citations_pct": round(clean_links_ghost / total_clean_links * 100, 1),
+        "named_clean_brand_link_cells": total_named_clean_links,
+        "named_clean_brand_links_not_recommended": named_clean_links_not_rec,
+        "named_clean_brand_links_not_recommended_pct": round(named_clean_links_not_rec / total_named_clean_links * 100, 1),
         "linked_with_negative_sentiment": clean_links_neg,
+        "linked_with_negative_sentiment_pct": round(clean_links_neg / total_clean_links * 100, 2),
         "total_recommendations": total_recs,
         "recommendations_without_link": recs_without_link,
         "recommendations_without_link_pct": round(recs_without_link / total_recs * 100, 1),
         "by_engine": engine_summary,
+        "by_prompt_type": prompt_type_summary,
+        "b2b_best_options": b2b_bo_summary,
         "by_industry_kind": kind_summary,
         "crm_both_named_overlap": crm_both_named,
         "crm_both_linked_overlap": crm_both_linked,
